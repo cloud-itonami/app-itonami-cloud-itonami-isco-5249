@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5249
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.generalsalesisco5249.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5249")
+  (:iri-base "https://itonami.cloud/ns/general-sales-isco-5249#")
+
+  (class :general-sales-isco-5249/SalesActor
+    (:extends [:kotoba/Resource])
+    (:implements [:general-sales-isco-5249/DomainGovernedArtifact])
+    (:primary-key :general-sales-isco-5249/actorId)
+    (:required [:general-sales-isco-5249/actorId :general-sales-isco-5249/actorName :general-sales-isco-5249/actorRole :general-sales-isco-5249/activeStatus :general-sales-isco-5249/lastActiveAt])
+    (:invariant "No fulfillment record with requiresApproval=true may exist without a corresponding approved GovernanceGate entry.")
+    (:meaning "governance-enforcement"))
+
+  (class :general-sales-isco-5249/SalesGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:general-sales-isco-5249/DomainGovernedArtifact])
+    (:primary-key :general-sales-isco-5249/governorId)
+    (:required [:general-sales-isco-5249/governorId :general-sales-isco-5249/governorName :general-sales-isco-5249/governanceLevel :general-sales-isco-5249/enforcementEnabled :general-sales-isco-5249/lastPolicyUpdateAt :general-sales-isco-5249/actorId])
+    (:invariant "A SalesActor with activeStatus=false must not have any FulfillmentRecord with a fulfilledAt timestamp after the deactivation event.")
+    (:meaning "actor-state-management"))
+
+  (class :general-sales-isco-5249/ProductShelf
+    (:extends [:kotoba/Resource])
+    (:implements [:general-sales-isco-5249/DomainGovernedArtifact])
+    (:primary-key :general-sales-isco-5249/shelfId)
+    (:required [:general-sales-isco-5249/shelfId :general-sales-isco-5249/shelfLabel :general-sales-isco-5249/capacityUnits :general-sales-isco-5249/currentStock :general-sales-isco-5249/lastRestockedAt :general-sales-isco-5249/fulfillmentId])
+    (:invariant "The currentStock property of a ProductShelf must never exceed its capacityUnits property.")
+    (:meaning "inventory-integrity"))
+
+  (class :general-sales-isco-5249/FulfillmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:general-sales-isco-5249/DomainGovernedArtifact])
+    (:primary-key :general-sales-isco-5249/fulfillmentId)
+    (:required [:general-sales-isco-5249/fulfillmentId :general-sales-isco-5249/productSku :general-sales-isco-5249/quantityFulfilled :general-sales-isco-5249/fulfilledAt :general-sales-isco-5249/requiresApproval :general-sales-isco-5249/actorId :general-sales-isco-5249/gateId])
+    (:invariant "Once a GovernanceGate entry has a decidedAt timestamp, its decisionOutcome must not be null or empty.")
+    (:meaning "audit-trail-integrity"))
+
+  (class :general-sales-isco-5249/GovernanceGate
+    (:extends [:kotoba/Resource])
+    (:implements [:general-sales-isco-5249/DomainGovernedArtifact])
+    (:primary-key :general-sales-isco-5249/gateId)
+    (:required [:general-sales-isco-5249/gateId :general-sales-isco-5249/actionType :general-sales-isco-5249/decisionOutcome :general-sales-isco-5249/decidedAt :general-sales-isco-5249/riskScore :general-sales-isco-5249/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A gate entry that records whether a proposed action was approved or denied by the sales governor."))
+
+  (relation :general-sales-isco-5249/actorProposesToGovernor
+    (:from :general-sales-isco-5249/SalesActor)
+    (:to :general-sales-isco-5249/SalesGovernor)
+    (:foreign-key :general-sales-isco-5249/actorId))
+
+  (relation :general-sales-isco-5249/actorExecutesFulfillment
+    (:from :general-sales-isco-5249/SalesActor)
+    (:to :general-sales-isco-5249/FulfillmentRecord)
+    (:foreign-key :general-sales-isco-5249/actorId))
+
+  (relation :general-sales-isco-5249/fulfillmentTargetsShelf
+    (:from :general-sales-isco-5249/FulfillmentRecord)
+    (:to :general-sales-isco-5249/ProductShelf)
+    (:foreign-key :general-sales-isco-5249/fulfillmentId))
+
+  (relation :general-sales-isco-5249/governorReviewsGate
+    (:from :general-sales-isco-5249/SalesGovernor)
+    (:to :general-sales-isco-5249/GovernanceGate)
+    (:foreign-key :general-sales-isco-5249/governorId))
+
+  (relation :general-sales-isco-5249/gateLinkedToFulfillment
+    (:from :general-sales-isco-5249/GovernanceGate)
+    (:to :general-sales-isco-5249/FulfillmentRecord)
+    (:foreign-key :general-sales-isco-5249/gateId))
+
+  (action :general-sales-isco-5249/propose-restock-shelf
+    (:target :general-sales-isco-5249/SalesActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows a sales actor to propose a restocking action for a product shelf, which is then routed through the governance gate."))
+
+  (action :general-sales-isco-5249/approve-governance-gate
+    (:target :general-sales-isco-5249/GovernanceGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the sales governor to approve a pending governance gate entry, permitting the associated action to proceed."))
+
+  (action :general-sales-isco-5249/record-fulfillment-event
+    (:target :general-sales-isco-5249/FulfillmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new fulfillment record capturing a product retrieval event performed by the sales-floor-assist robot."))
+
+  (action :general-sales-isco-5249/update-shelf-inventory
+    (:target :general-sales-isco-5249/ProductShelf)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the current stock count and last restocked timestamp for a product shelf."))
+
+  (action :general-sales-isco-5249/deactivate-sales-actor
+    (:target :general-sales-isco-5249/SalesActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the active status of a sales actor to false, halting further action proposals."))
+
+)
