@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-524-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5249",
+  "ontologySha256": "0f0e35d64dbf76315c2b65ef699cd0a8ce59e96a4db1d492b60bd34c2fcdab16",
+  "ontologyMetadataSha256": "95de41a335f52927a0e048e72acac9d208997ce098131fa9ba6f138b1c6d72e8",
+  "sdkTreeSha256": "8774d5a60c486ed4787155302a036149a734a8bc1739e2a18035867f4105e1f3",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8292641424568eae6271b494590c0c1bfa9d719b9ce7bf8f5e7590a7315002c8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "dd026d2aa45a7c196c1aaa966a2771ed69a758835d9fb6cfe85ac31fea165f0b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2b9ac35f5bbf9f51742b4a4e2c13a959b60c6f6dda3844053875151db88f836a"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceGate.ts",
+      "sha256": "28e3ccd0bd3d05a576d3d9ae2292f7eb74f9eb00f7f89a8377f2558b27385a0f"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateSalesActor.ts",
+      "sha256": "6be6bfb4d3b56b81954886977b98c0a0a6ec46d00797dcea20e71da620ebf7f2"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeRestockShelf.ts",
+      "sha256": "0df27c3e908dec2030f3e19e29c86466fcd960ab62e39125f9faa47895ed4785"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFulfillmentEvent.ts",
+      "sha256": "5b2169f5aa28d84753da94bbde855974d6df7df3397550aca00da4ecbb90efd1"
+    },
+    {
+      "path": "sdk/ontology/actions/updateShelfInventory.ts",
+      "sha256": "0c953620288d347918b4e7fe4ab7380c0958dd94584a4fcef922f7fdb9dc94f3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "fea559a3cc1df7cc1eaa2bbc2947fea450c16a0eaec4dceb8bb8966b14acdc00"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9b50248ba48462a13dc26f5125a7a0fd90b3c2d6535c2df5e7943b900d02ba4c"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfillmentRecord.ts",
+      "sha256": "3bc0136efd436c4b99d35c4b898eb592eca062573d94b9190c1847864ad5e643"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceGate.ts",
+      "sha256": "eec84677e608385908d7fdddc11ecbfccb5fdc62844d50edfbd25f4b781fadd5"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductShelf.ts",
+      "sha256": "f2266a2f1faebdd585a4cb59c8128f9d99bb0c87c36a5cfe0ea057a1c65b1c9c"
+    },
+    {
+      "path": "sdk/ontology/objects/SalesActor.ts",
+      "sha256": "cbe7a7c475dd4bbf42c985e84af10b6309b64d8c0afd9150fff0c7cfa83f0e01"
+    },
+    {
+      "path": "sdk/ontology/objects/SalesGovernor.ts",
+      "sha256": "75aedd5046898e05080feab5f2b1f2e6a39c7faa44e1e366de5a535d85a2c4f0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
