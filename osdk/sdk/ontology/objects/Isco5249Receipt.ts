@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FulfillmentRecord } from './FulfillmentRecord.js';
+import type { Isco5249SchemeEntry } from './Isco5249SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductShelf {
+export namespace Isco5249Receipt {
   export type PropertyKeys =
-    | 'capacityUnits'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentStock'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fulfillmentId'
     | 'governanceStatus'
-    | 'lastRestockedAt'
-    | 'shelfId'
-    | 'shelfLabel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly servingFulfillments: $SingleLinkAccessor<FulfillmentRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5249SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityUnits'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityUnits: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentStock'
-     */
-    readonly currentStock: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +64,45 @@ export namespace ProductShelf {
     /**
      *   property status: active
      *
-     *   display name: 'FulfillmentId'
-     */
-    readonly fulfillmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRestockedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRestockedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShelfId'
+     *   display name: 'ReceiptId'
      */
-    readonly shelfId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShelfLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shelfLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ProductShelf {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductShelf, ProductShelf.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5249Receipt, Isco5249Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductShelf.Props = keyof ProductShelf.Props,
-  > = $Osdk.Instance<ProductShelf, OPTIONS, K>;
+    K extends keyof Isco5249Receipt.Props = keyof Isco5249Receipt.Props,
+  > = $Osdk.Instance<Isco5249Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductShelf.Props = keyof ProductShelf.Props,
+    K extends keyof Isco5249Receipt.Props = keyof Isco5249Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductShelf extends $ObjectTypeDefinition {
+export interface Isco5249Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductShelf';
-  primaryKeyApiName: 'shelfId';
+  apiName: 'Isco5249Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductShelf.ObjectSet;
-    props: ProductShelf.Props;
-    linksType: ProductShelf.Links;
-    strictProps: ProductShelf.StrictProps;
-    requiredProps: 'shelfId';
-    apiName: 'ProductShelf';
-    description: 'A physical shelf or display area in the sales floor that holds products and requires restocking.';
-    displayName: 'Product Shelf';
+    objectSet: Isco5249Receipt.ObjectSet;
+    props: Isco5249Receipt.Props;
+    linksType: Isco5249Receipt.Links;
+    strictProps: Isco5249Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5249Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5249.';
+    displayName: 'ISCO-5249 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface ProductShelf extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servingFulfillments: $ObjectMetadata.Link<FulfillmentRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5249SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shelfId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityUnits'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentStock'
-       */
-      currentStock: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +199,45 @@ export interface ProductShelf extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FulfillmentId'
-       */
-      fulfillmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRestockedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRestockedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShelfId'
+       *   display name: 'ReceiptId'
        */
-      shelfId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShelfLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      shelfLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ProductShelf extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductShelf';
+    rid: 'ri.Isco5249Receipt';
     status: 'ACTIVE';
-    titleProperty: 'shelfId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductShelf = {
+export const Isco5249Receipt = {
   type: 'object',
-  apiName: 'ProductShelf',
+  apiName: 'Isco5249Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shelfId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductShelf',
+    rid: 'ri.Isco5249Receipt',
   },
-} satisfies ProductShelf & { internalDoNotUseMetadata: { rid: string } } as ProductShelf;
+} satisfies Isco5249Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5249Receipt;
